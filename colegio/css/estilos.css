@@ -1,0 +1,557 @@
+/* ==========================================================================
+1. VARIABLES CSS GLOBALES Y RESET
+   ========================================================================== */
+:root {
+    --primary-color: #243b53;
+    --primary-hover: #102a43;
+    --accent-color: #c86d3b;
+    --accent-soft: #fdf3ec;
+    --bg-color: #f6f1e7;
+    --card-bg: #fffdf9;
+    --input-bg: #faf6ef;
+    --text-main: #2b2623;
+    --text-muted: #6e655f;
+    --border-color: #e4dac9;
+    --error-color: #c53030;
+    --radius: 10px;
+    --shadow: 0 12px 28px -8px rgba(66, 48, 30, 0.12), 0 4px 10px -4px rgba(66, 48, 30, 0.05);
+    --transition: all 0.25s ease-in-out;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+body.has-header {
+    display: block;
+    min-height: 100vh;
+    padding: 0;
+    background-color: var(--bg-color);
+}
+
+/* ==========================================================================
+2. TARJETAS Y CONTENEDORES COMUNES
+   ========================================================================== */
+.card-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+3. FORMULARIOS, LABELS E INPUTS
+   ========================================================================== */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--radius) - 2px);
+    outline: none;
+    transition: var(--transition);
+    background-color: var(--input-bg);
+    color: var(--text-main);
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: var(--accent-color);
+    background-color: var(--card-bg);
+    box-shadow: 0 0 0 3px rgba(200, 109, 59, 0.16);
+}
+
+.error-message {
+    display: none;
+    color: var(--error-color);
+    font-size: 0.825rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+4. BOTONES
+   ========================================================================== */
+.btn-primary {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fffdf9;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: calc(var(--radius) - 2px);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-demo {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background-color: var(--accent-soft);
+    color: var(--accent-color);
+    border: 1px dashed var(--accent-color);
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-demo:hover {
+    background-color: #fae6d7;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. CABECERA SUPERIOR (HEADER NAVBAR) - UNA LÍNEA Y RESPONSIVE
+   ========================================================================== */
+.header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.6rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+}
+
+.header-brand svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+
+.role-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    background-color: var(--accent-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-wrap: nowrap;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.6rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-radius: calc(var(--radius) - 4px);
+    transition: var(--transition);
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-color);
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: #fffdf9;
+}
+
+.header-actions {
+    flex-shrink: 0;
+}
+
+.btn-logout-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    background-color: transparent;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-logout-head:hover {
+    background-color: var(--error-color);
+    color: #fffdf9;
+}
+
+/* ==========================================================================
+   RESPONSIVE DE LA CABECERA
+   ========================================================================== */
+@media (max-width: 1120px) {
+    .nav-link {
+        padding: 0.42rem 0.48rem;
+        font-size: 0.8rem;
+    }
+
+    .brand-title {
+        font-size: 0.98rem;
+    }
+
+    .header-brand svg {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 920px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .header-nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-top: 0.5rem;
+        margin-top: 0.25rem;
+        border-top: 1px solid var(--border-color);
+        gap: 0.35rem;
+    }
+}
+
+@media (max-width: 540px) {
+    .role-badge {
+        display: none;
+    }
+
+    .brand-title {
+        font-size: 0.92rem;
+    }
+
+    .nav-link {
+        font-size: 0.78rem;
+        padding: 0.38rem 0.5rem;
+    }
+
+    .btn-logout-head {
+        font-size: 0.78rem;
+        padding: 0.38rem 0.6rem;
+    }
+}
+
+/* ==========================================================================
+6. DISEÑOS ESPECÍFICOS PARA GESTIÓN DE DOCENTES Y MODAL
+   ========================================================================== */
+.content-wrapper {
+    max-width: 1280px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.page-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+
+.table-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px -2px rgba(66, 48, 30, 0.06);
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.styled-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.styled-table th {
+    background-color: var(--primary-color);
+    color: #fffdf9;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.styled-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+.styled-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.styled-table tbody tr:hover {
+    background-color: var(--bg-color);
+}
+
+/* Evita que una regla global de ancho/margen rompa la tabla */
+.content-wrapper .table-container {
+    width: 100%;
+}
+
+
+.btn-nuevo {
+    background-color: var(--accent-color);
+    color: #fffdf9;
+    border: none;
+    padding: 0.7rem 1.25rem;
+    border-radius: calc(var(--radius) - 4px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-nuevo:hover {
+    background-color: #b05a2c;
+    transform: translateY(-1px);
+}
+
+/* Modal Deslizante Izquierdo */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(34, 24, 15, 0.48);
+    display: flex;
+    justify-content: flex-start;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-sidebar {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    box-shadow: 5px 0 25px rgba(34, 24, 15, 0.18);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow-y: auto;
+}
+
+.modal-overlay.active .modal-sidebar {
+    transform: translateX(0);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.action-dropdown {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+}
+
+.btn-action {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    background: var(--input-bg);
+    color: var(--text-main);
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-action.edit:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-action.delete:hover {
+    background-color: #fde8e8;
+    color: #9b1c1c;
+    border-color: #f8b4b4;
+}
+
+/* ==========================================================================
+7. MODAL CENTRALIZADO DE CONFIRMACIÓN (SALIR)
+   ========================================================================== */
+.modal-center-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(34, 24, 15, 0.48);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    z-index: 2000;
+}
+
+.modal-center-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-center-box {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 380px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s ease-in-out;
+}
+
+.modal-center-overlay.active .modal-center-box {
+    transform: scale(1);
+}
+
+.modal-center-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.modal-center-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.modal-center-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.modal-center-actions {
+    display: flex;
+    gap: 0.75rem;
+}
